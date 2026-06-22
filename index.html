@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>響應式網頁設計佈局練習 - 智能助手版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" id="main-logo">11151126 周毅</div>
+        <ul class="nav-link">
+            <li><a href='https://www.tsmc.com/chinese' target="_blank">台積電</a></li>
+            <li><a href='#'>台積電</a></li>
+            <li><a href='#'>台積電</a></li>
+            <li><a href='#'>台積電</a></li>
+            <li><a href='#' class="btn-chat">Contact US</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 id="hero-title">我的未來，由<span class="highlight">周毅</span>主宰</h1>
+            <p>這是我在東吳大學基礎網頁設計課的第一個自製網站。結合了互動式虛擬 AI 助理與智能待辦事項提醒功能。</p>
+
+            <div class="chat-box">
+                <input type="text" id="user-input" placeholder="試試輸入：新增 準備期末考、白天、駭客...">
+                <button id="send-btn" class="btn-primary">發送指令</button>
+            </div>
+            <p id="ai-response">AI 助理：等待指令中...（可輸入「新增 XXX」來建立待辦事項唷！）</p>
+
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="changeColor()">變換顏色</button>
+                <button class="btn-secondary">查看原始碼</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800">
+        </div>
+    </header>
+
+    <section class="todo-section">
+        <div class="todo-container">
+            <h1>📝 我的待辦事項</h1>
+            <p class="subtitle">提示：點擊項目標記完成，雙擊可刪除</p>
+            
+            <div class="input-group">
+                <input type="text" id="todo-input" placeholder="想要做點什麼呢？">
+                <input type="datetime-local" id="todo-time">
+                <button class="btn-todo-add" onclick="addTodo()">確定新增</button>
+            </div>
+
+            <ul id="todo-list"></ul>
+        </div>
+    </section>
+
+    <script src="java.js"></script>
+</body>
+</html>

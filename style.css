@@ -1,0 +1,333 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    line-height: 1.6;
+    background-color: #0f172a;
+    color: #f1f5f9;
+    transition: background-color 2s, color 2s;
+}
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background-color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo{
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.nav-link{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-link a {
+    text-decoration: none;
+    color: aliceblue;
+    transition: 0.3s;
+}
+
+.nav-link a:hover{
+    color: #38bdf8;
+}
+
+.btn-chat{
+    background-color: #38bdf8;
+    color: #0f172a;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.hero{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    gap: 40px;
+}
+
+.hero-content{
+    flex: 1;
+}
+
+.hero-content h1{
+    font-size: 3rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.highlight{
+    color: aqua;
+}
+
+.hero-content p{
+    font-size: 1rem;
+    color: darkgray;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+.hero-buttons{
+    display: flex;
+    gap: 20px;
+}
+
+button{
+    padding: 12px 25px;
+    font-size: 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-primary{
+    background-color: #38bdf8;
+    color: #1e293b;
+}
+
+.btn-secondary{
+    background-color: #1e293b;
+    color: white;
+}
+
+button:hover{ opacity: 0.8; }
+
+.chat-box.chat-box{
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    width: 100%;
+    max-width: 500px;
+}
+
+#user-input{
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background-color: black;
+    color: #f1f5f9;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+#user-input:focus{
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+#ai-response {
+    font-size: 1.1rem;
+    color: #38bdf8;
+    font-weight: bold;
+    min-width: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.hero-image{
+    flex: 1;
+    display: flex;
+}
+
+.hero-image img{
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* ==================== 待辦事項區塊樣式 ==================== */
+.todo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 10%;
+    width: 100%;
+}
+
+.todo-container {
+    max-width: 550px;
+    width: 100%;
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: background 0.5s;
+}
+
+.todo-container h1 {
+    color: #f1f5f9;
+    margin-bottom: 5px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.todo-container .subtitle {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.input-group input[type="text"] {
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background-color: #0f172a;
+    color: #f1f5f9;
+    transition: border 0.3s;
+}
+
+/* 核心優化：將原本的時間欄位設為相對定位，方便內部按鈕撐滿 */
+.input-group input[type="datetime-local"] {
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background-color: #0f172a;
+    color: #f1f5f9;
+    transition: border 0.3s;
+    position: relative;
+    cursor: pointer;
+}
+
+/* 終極關鍵：利用 Webkit 偽元素把最右側的日曆點擊按鈕直接放大到 100% 撐滿整格，並變成透明！ */
+.input-group input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* 隱藏它但保留點擊，原本右邊的小圖標會被覆蓋，所以我們改在輸入框背景放一個精準的漂亮圖標 */
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* 在時間格子最右邊補上一個漂亮的日曆小背景圖標，這樣使用者體驗極佳 */
+.input-group input[type="datetime-local"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' class='bi bi-calendar' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 12px) center;
+}
+
+.input-group input:focus {
+    border-color: #38bdf8;
+}
+
+.btn-todo-add {
+    background-color: #38bdf8;
+    color: #0f172a;
+    border-radius: 6px;
+    font-weight: bold;
+    padding: 12px;
+    width: 100%;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    margin-top: 10px;
+    background-color: #334155;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #f1f5f9;
+    transition: all 0.2s;
+}
+
+.todo-item:hover {
+    background-color: #475569;
+    transform: translateY(-1px);
+}
+
+.todo-item span:last-child {
+    font-size: 12px;
+    color: #e67e22;
+    background: #fff3e0;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #64748b !important;
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+.completed span:last-child {
+    background: #334155 !important;
+    color: #64748b !important;
+}
+
+/* ==================== 響應式與主題支援 ==================== */
+@media (max-width:800px){
+    .navbar{ padding: 15px 5%; }
+    .nav-link{ display: none; }
+    .hero{
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+    }
+    .hero-content h1{ font-size: 2rem; }
+    .hero-buttons{ justify-content: center; }
+    .hero-image { margin-top: 40px; }
+}
+
+/* 淺色主題適配 */
+body.theme-light{ background-color: #f8fafc; color: #0f172a; }
+body.theme-light .navbar { background-color: #e2e8f0; }
+body.theme-light .logo { color: #0284c7; }
+body.theme-light .hero-content p { color: #475569; }
+body.theme-light .todo-container { background: #ffffff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); }
+body.theme-light .todo-container h1 { color: #333; }
+body.theme-light .todo-container .subtitle { color: #888; }
+body.theme-light .todo-item { background-color: #fcfcfc; border: 1px solid #f0f0f0; color: #333; }
+body.theme-light .input-group input { background-color: #fff; color: #333; border-color: #e0e0e0; }
+
+/* 駭客任務主題適配 */
+body.theme-matrix { background-color: #000000; color: #00ff00; }
+body.theme-matrix .navbar { background-color: #111111; }
+body.theme-matrix .logo, body.theme-matrix .highlight { color: #00ff00; }
+body.theme-matrix .todo-container { background: #000000; border: 1px solid #00ff00; }
+body.theme-matrix .todo-container h1 { color: #00ff00; }
+body.theme-matrix .todo-container .subtitle { color: #00aa00; }
+body.theme-matrix .todo-item { background-color: #000000; border: 1px solid #00aa00; color: #00ff00; }
+body.theme-matrix .input-group input { border-color: #00aa00; color: #00ff00; background: #000; }
